@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para el mejor papa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <canvas id="escenarioFondo"></canvas>
+  <div class="resplandor-superior"></div>
+  <div class="horizonte-suave"></div>
+
+  <!-- PANTALLA DE CLAVE INICIAL (0212) -->
+  <div id="pantallaClave" class="overlay-clave">
+    <div class="caja-clave" id="cajaClave">
+      <div class="halo-candado">
+        <span class="icono-candado">🔒</span>
+      </div>
+      <span class="chip-acceso">ACCESO RESERVADO · PAPA</span>
+      <h2>Ingresa tu clave</h2>
+      <p>Escribe los 4 digitos de tu fecha de cumpleanos (dia y mes) para abrir este espacio.</p>
+
+      <div class="grupo-input">
+        <input
+          type="password"
+          id="inputClave"
+          maxlength="4"
+          inputmode="numeric"
+          placeholder="••••"
+          autocomplete="off"
+        />
+        <button type="button" id="btnEntrar">Entrar</button>
+      </div>
+      <p id="errorClave" class="error-clave"></p>
+    </div>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <div id="contenidoApp" class="app-oculta">
+    <header class="hero">
+      <div class="pill-superior">
+        <span class="punto-vivo"></span>
+        <span>EDICION ESPECIAL · HECHO CON CARIÑO</span>
+      </div>
+      <h1>Para el mejor papa</h1>
+      <p class="subtitulo">
+        Reuni estos momentos pensando en ti. Toca cada foto para ir descubriendola y asi desbloquear el mensaje final.
+      </p>
+
+      <div class="divisor-ornamental">
+        <span class="linea-fina"></span>
+        <span class="rombo">✦</span>
+        <span class="linea-fina"></span>
+      </div>
+
+      <div class="barra-progreso-box">
+        <div class="progreso-cabecera">
+          <span id="textoProgreso">0 de 6 recuerdos revelados</span>
+          <span id="porcentajeProgreso">0%</span>
+        </div>
+        <div class="barra-fondo">
+          <div id="barraRelleno" class="barra-relleno"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="timeline">
+
+      <article class="tarjeta">
+        <div class="nodo-linea">01</div>
+        <div class="card-contenido">
+          <div class="passepartout">
+            <div class="foto-caja foto-bloqueada" data-revelada="false">
+              <img src="fotos/foto1.jpg.jpg" alt="Celebracion en familia" />
+              <div class="capa-oculta">
+                <span class="candado-foto">🔒</span>
+                <strong>Toca para revelar recuerdo #01</strong>
+                <small>Momento en familia</small>
+              </div>
+            </div>
+          </div>
+          <div class="cuerpo-tarjeta">
+            <div class="meta-tarjeta">
+              <span class="etiqueta-recuerdo">RECUERDO 01</span>
+              <span class="estado-recuerdo">OCULTO</span>
+            </div>
+            <p class="frase">
+              "Gracias por cada celebracion, cada brindis y por hacer que los dias especiales siempre se sientan en familia."
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="tarjeta">
+        <div class="nodo-linea">02</div>
+        <div class="card-contenido">
+          <div class="passepartout">
+            <div class="foto-caja foto-bloqueada" data-revelada="false">
+              <img src="fotos/foto2.jpg.jpg" alt="Momento juntos en casa" />
+              <div class="capa-oculta">
+                <span class="candado-foto">🔒</span>
+                <strong>Toca para revelar recuerdo #02</strong>
+                <small>En casa juntos</small>
+              </div>
+            </div>
+          </div>
+          <div class="cuerpo-tarjeta">
+            <div class="meta-tarjeta">
+              <span class="etiqueta-recuerdo">RECUERDO 02</span>
+              <span class="estado-recuerdo">OCULTO</span>
+            </div>
+            <p class="frase">
+              "En los dias tranquilos o en los mas movidos, siempre es bueno tenerte cerca y sentir tu respaldo."
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="tarjeta">
+        <div class="nodo-linea">03</div>
+        <div class="card-contenido">
+          <div class="passepartout">
+            <div class="foto-caja foto-bloqueada" data-revelada="false">
+              <img src="fotos/foto3.jpg.jpg" alt="Paseo al aire libre" />
+              <div class="capa-oculta">
+                <span class="candado-foto">🔒</span>
+                <strong>Toca para revelar recuerdo #03</strong>
+                <small>Un buen dia afuera</small>
+              </div>
+            </div>
+          </div>
+          <div class="cuerpo-tarjeta">
+            <div class="meta-tarjeta">
+              <span class="etiqueta-recuerdo">RECUERDO 03</span>
+              <span class="estado-recuerdo">OCULTO</span>
+            </div>
+            <p class="frase">
+              "Gracias por ser el pilar de nuestra casa y por ensenarme con tu ejemplo a nunca rendirme."
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="tarjeta">
+        <div class="nodo-linea">04</div>
+        <div class="card-contenido">
+          <div class="passepartout">
+            <div class="foto-caja foto-bloqueada" data-revelada="false">
+              <img src="fotos/foto4.jpg.png" alt="Los tres juntos" />
+              <div class="capa-oculta">
+                <span class="candado-foto">🔒</span>
+                <strong>Toca para revelar recuerdo #04</strong>
+                <small>Los tres juntos</small>
+              </div>
+            </div>
+          </div>
+          <div class="cuerpo-tarjeta">
+            <div class="meta-tarjeta">
+              <span class="etiqueta-recuerdo">RECUERDO 04</span>
+              <span class="estado-recuerdo">OCULTO</span>
+            </div>
+            <p class="frase">
+              "Cada esfuerzo tuyo por vernos bien vale muchisimo; siempre voy a estar orgulloso de ti, papa."
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="tarjeta">
+        <div class="nodo-linea">05</div>
+        <div class="card-contenido">
+          <div class="passepartout">
+            <div class="foto-caja foto-bloqueada" data-revelada="false">
+              <img src="fotos/foto5.webp.jpg" alt="Recuerdo con filtro" />
+              <div class="capa-oculta">
+                <span class="candado-foto">🔒</span>
+                <strong>Toca para revelar recuerdo #05</strong>
+                <small>Risas y filtro</small>
+              </div>
+            </div>
+          </div>
+          <div class="cuerpo-tarjeta">
+            <div class="meta-tarjeta">
+              <span class="etiqueta-recuerdo">RECUERDO 05</span>
+              <span class="estado-recuerdo">OCULTO</span>
+            </div>
+            <p class="frase">
+              "Hasta en las fotos mas espontaneas y con filtro, lo mejor siempre es pasar el rato juntos."
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <article class="tarjeta">
+        <div class="nodo-linea">06</div>
+        <div class="card-contenido">
+          <div class="passepartout">
+            <div class="foto-caja foto-bloqueada" data-revelada="false">
+              <img src="fotos/foto6.jpg.jpg" alt="Salida al circo" />
+              <div class="capa-oculta">
+                <span class="candado-foto">🔒</span>
+                <strong>Toca para revelar recuerdo #06</strong>
+                <small>Salida al circo</small>
+              </div>
+            </div>
+          </div>
+          <div class="cuerpo-tarjeta">
+            <div class="meta-tarjeta">
+              <span class="etiqueta-recuerdo">RECUERDO 06</span>
+              <span class="estado-recuerdo">OCULTO</span>
+            </div>
+            <p class="frase">
+              "Gracias por las salidas, las risas y por hacer espacio para disfrutar incluso en medio de la rutina."
+            </p>
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <section class="cierre">
+      <button type="button" id="btnCarta" class="btn-abrir btn-desactivado" disabled>
+        <span id="textoBtnCarta">🔒 Revela las 6 fotos para desbloquear</span>
+      </button>
+
+      <article id="mensajeFinal" class="carta oculto">
+        <div class="carta-top">
+          <span class="chip-dorado">✦ CARTA DESBLOQUEADA</span>
+          <span class="sello-circular">PAPA · 0212</span>
+        </div>
+        <h2>Gracias por todo, papa</h2>
+        <p>
+          Quise armar este detalle aplicando lo que voy aprendiendo en la carrera porque gran parte de lo que voy logrando es gracias a tu apoyo, tu paciencia y tu ejemplo diario.
+        </p>
+        <p>
+          Gracias por estar siempre ahi para nosotros y por cuidar de todos. Te quiero mucho.
+        </p>
+        <div class="vale">
+          <div class="vale-etiqueta">VALE ESPECIAL · SIN VENCIMIENTO</div>
+          <strong>UN ALMUERZO O SALIDA INVITADO POR MI</strong>
+          <span>Cuando tu quieras y donde mas te guste QUE ME ALCANCE EH JAJAJA.</span>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      Hecho con cariño para papa · 2026
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
